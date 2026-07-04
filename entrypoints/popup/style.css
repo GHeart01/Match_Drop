@@ -1,0 +1,259 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1c1b22;
+  --muted: #6f6e77;
+  --border: #d7d6dd;
+  --accent: #0060df;
+  --accent-fg: #ffffff;
+  --chip-bg: #e7e6ec;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #23222a;
+    --fg: #fbfbfe;
+    --muted: #a9a8b0;
+    --border: #4a4956;
+    --accent: #00ddff;
+    --accent-fg: #15141a;
+    --chip-bg: #3a3944;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 340px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.45 system-ui, sans-serif;
+}
+
+main {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#model-status {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+#clip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#clip-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+#clip-text {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  max-height: 120px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  user-select: text;
+}
+
+#clip-text:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+
+#clip-text.empty {
+  color: var(--muted);
+  font-style: italic;
+}
+
+#clip-hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+#result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#result-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#category-chip {
+  background: var(--chip-bg);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+#source-badge {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+#action-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#action-btn:hover {
+  filter: brightness(1.1);
+}
+
+#override summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#override-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+#override-chips button {
+  background: var(--chip-bg);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 2px 10px;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+#override-chips button:hover {
+  border-color: var(--accent);
+}
+
+#override-chips button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+#history {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#history-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+#history-note {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+#history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.history-item:hover {
+  border-color: var(--accent);
+}
+
+.history-item[aria-current='true'] {
+  border-color: var(--accent);
+  background: var(--chip-bg);
+}
+
+.history-item .cat {
+  flex-shrink: 0;
+  background: var(--chip-bg);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.history-item .txt {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-item .ttl {
+  flex-shrink: 0;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+#notice {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}

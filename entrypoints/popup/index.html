@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Match Drop</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Match Drop</h1>
+        <span id="model-status" title="Local AI model status"></span>
+      </header>
+
+      <section id="clip">
+        <div id="clip-label">On your clipboard</div>
+        <div
+          id="clip-text"
+          tabindex="0"
+          title="Double-click or press Ctrl+V to re-read the clipboard"
+        ></div>
+        <div id="clip-hint">Double-click or press Ctrl+V to refresh from the clipboard</div>
+      </section>
+
+      <section id="result" hidden>
+        <div id="result-row">
+          <span id="category-chip"></span>
+          <span id="source-badge"></span>
+        </div>
+        <button id="action-btn" type="button"></button>
+        <details id="override">
+          <summary>Not right? Recategorize</summary>
+          <div id="override-chips"></div>
+        </details>
+      </section>
+
+      <section id="history" hidden>
+        <div id="history-label">Recent copies <span id="history-note">(auto-delete after 30 min)</span></div>
+        <ul id="history-list"></ul>
+      </section>
+
+      <p id="notice" hidden></p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
